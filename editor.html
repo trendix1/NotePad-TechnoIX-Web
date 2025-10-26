@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editor - Notepad Premium</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header>
+<h1>Notepad Premium Editor</h1>
+<button id="toggleTheme">Toggle Black Mode</button>
+</header>
+<div id="editorToolbar">
+<button onclick="formatDoc('bold')">Bold</button>
+<button onclick="formatDoc('italic')">Italic</button>
+<button onclick="formatDoc('underline')">Underline</button>
+<button onclick="formatDoc('strikeThrough')">Strike</button>
+<button onclick="formatDoc('insertOrderedList')">Numbered List</button>
+<button onclick="formatDoc('insertUnorderedList')">Bullet List</button>
+<button onclick="saveDoc()">Save</button>
+<button onclick="downloadDoc()">Download</button>
+</div>
+<iframe id="editorFrame"></iframe>
+<script>
+window.onload = function() {
+    var frame = document.getElementById('editorFrame');
+    frame.contentDocument.designMode = "on";
+};
+
+function formatDoc(cmd) {
+    var frame = document.getElementById('editorFrame');
+    frame.contentDocument.execCommand(cmd, false, null);
+}
+
+function saveDoc() {
+    var frame = document.getElementById('editorFrame');
+    localStorage.setItem('docContent', frame.contentDocument.body.innerHTML);
+    alert('Document saved!');
+}
+
+function downloadDoc() {
+    var frame = document.getElementById('editorFrame');
+    var blob = new Blob([frame.contentDocument.body.innerHTML], {type: "text/html"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = "document.html";
+    a.click();
+    URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
